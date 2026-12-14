@@ -9,7 +9,11 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'simao_broker_super_secret_jwt_key_987';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  console.error('Falta definir JWT_SECRET no ficheiro .env (ver README).');
+  process.exit(1);
+}
 
 // Middleware
 app.use(cors());
